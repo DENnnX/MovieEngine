@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('主创搜索')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h3 class="section-title"><i class="bi bi-person-video2"></i> 主创检索</h3>
+
+    <div class="search-bar">
+        <form th:action="@{/celebrity/search}" method="get" class="row g-2 align-items-end">
+            <div class="col-md-7">
+                <input type="text" name="keyword" class="form-control" placeholder="输入演员或导演姓名" th:value="${keyword}">
+            </div>
+            <div class="col-md-3">
+                <select name="type" class="form-control">
+                    <option value="fuzzy" th:selected="${type == 'fuzzy'}">模糊匹配</option>
+                    <option value="exact" th:selected="${type == 'exact'}">精确匹配</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> 搜索</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-6 col-md-3" th:each="c : ${celebrities}">
+            <a th:href="@{/celebrity/{id}(id=${c.id})}" class="text-decoration-none">
+                <div class="card border-0 shadow-sm h-100 text-center p-3">
+                    <i class="bi bi-person-circle" style="font-size:3rem;color:#ccc;"></i>
+                    <h6 class="mt-2" style="color:#222;" th:text="${c.name}">姓名</h6>
+                    <small class="text-muted" th:text="${c.description} ?: '暂无简介'">简介</small>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer text-center">
+    <div class="container"><p>MovieEngine</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

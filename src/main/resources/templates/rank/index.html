@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('排行榜')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h3 class="section-title"><i class="bi bi-trophy"></i> 电影排行榜</h3>
+
+    <div class="mb-4">
+        <a th:href="@{/rank(type='weekly')}" class="btn filter-btn" th:classappend="${type == 'weekly'} ? 'btn-primary active' : 'btn-outline-secondary'">本周排行</a>
+        <a th:href="@{/rank(type='monthly')}" class="btn filter-btn" th:classappend="${type == 'monthly'} ? 'btn-primary active' : 'btn-outline-secondary'">本月排行</a>
+        <a th:href="@{/rank(type='all')}" class="btn filter-btn" th:classappend="${type == 'all'} ? 'btn-primary active' : 'btn-outline-secondary'">全部排行</a>
+        <a th:href="@{/rank(type='score')}" class="btn filter-btn" th:classappend="${type == 'score'} ? 'btn-primary active' : 'btn-outline-secondary'">好评排行</a>
+        <a th:href="@{/rank/export(type=${type})}" class="btn btn-success btn-sm ms-2"><i class="bi bi-download"></i> 导出 Excel</a>
+    </div>
+
+    <div class="table-custom">
+        <table class="table mb-0">
+            <thead><tr>
+                <th style="width:60px">#</th>
+                <th>电影</th>
+                <th>评分</th>
+                <th th:if="${type == 'weekly'}">本周播放量</th>
+                <th th:if="${type == 'monthly'}">本月播放量</th>
+                <th th:if="${type == 'all'}">全部播放量</th>
+                <th th:if="${type == 'score'}">全部播放量</th>
+                <th>地区</th>
+                <th>类型</th>
+            </tr></thead>
+            <tbody>
+                <tr th:each="m, stat : ${movies}">
+                    <td>
+                        <span th:if="${stat.index < 3}" style="color:#e50914;font-weight:bold;" th:text="${stat.index + 1}">1</span>
+                        <span th:if="${stat.index >= 3}" th:text="${stat.index + 1}">1</span>
+                    </td>
+                    <td>
+                        <a th:href="@{/movie/detail/{id}(id=${m.id})}" style="color:#333;font-weight:500;" th:text="${m.title}">电影名</a>
+                        <span th:if="${m.isVip == 1}" class="vip-badge ms-1">VIP</span>
+                    </td>
+                    <td><span style="color:#e50914;font-weight:bold;" th:text="${m.score}">9.0</span></td>
+                    <td th:if="${type == 'weekly'}" th:text="${m.weeklyPlays ?: 0}">0</td>
+                    <td th:if="${type == 'monthly'}" th:text="${m.monthlyPlays ?: 0}">0</td>
+                    <td th:if="${type == 'all' or type == 'score'}" th:text="${m.playCount ?: 0}">0</td>
+                    <td th:text="${m.region ?: '-'}">-</td>
+                    <td th:if="${m.isVip == 1}"><span class="text-danger">VIP</span></td>
+                    <td th:if="${m.isVip != 1}"><span class="text-success">免费</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer class="site-footer text-center">
+    <div class="container"><p>MovieEngine</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

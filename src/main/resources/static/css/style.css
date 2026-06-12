@@ -1,0 +1,298 @@
+/* ============================================
+   MovieEngine 白色电影主题
+   ============================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #f5f5f5;
+    color: #333;
+    font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; }
+
+/* ============ 导航栏 ============ */
+.main-navbar {
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    padding: 0.6rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.main-navbar .nav-brand {
+    color: #e50914;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+.main-navbar .nav-link {
+    color: #555;
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+.main-navbar .nav-link:hover { color: #e50914; }
+
+/* ============ 轮播图 ============ */
+.hero-carousel {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    position: relative;
+}
+.hero-carousel .carousel-inner {
+    position: relative;
+}
+#heroCarousel .carousel-item {
+    display: none !important;
+    position: relative;
+}
+#heroCarousel .carousel-item.active {
+    display: block !important;
+}
+.hero-carousel .carousel-item img {
+    height: 400px;
+    object-fit: cover;
+    width: 100%;
+}
+.hero-carousel .carousel-caption {
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    text-align: left;
+    position: absolute;
+    z-index: 10;
+}
+.hero-carousel .carousel-caption .btn {
+    position: relative;
+    z-index: 20;
+}
+.hero-carousel .carousel-caption h3 {
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.hero-carousel .carousel-caption p {
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+}
+
+/* ============ 区域标题 ============ */
+.section-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 2rem 0 1rem;
+    color: #222;
+    padding-left: 12px;
+    border-left: 4px solid #e50914;
+}
+
+/* ============ 电影卡片 ============ */
+.movie-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 1px solid #eee;
+}
+.movie-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+.movie-card .poster-wrap {
+    position: relative;
+    overflow: hidden;
+}
+.movie-card .poster-wrap img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+.movie-card:hover .poster-wrap img {
+    transform: scale(1.08);
+}
+.movie-card .poster-wrap .vip-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(135deg, #e50914, #ff6b6b);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.movie-card .poster-wrap .score-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.7);
+    color: #ffc107;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+.movie-card .card-body {
+    padding: 0.7rem 0.8rem;
+}
+.movie-card .card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #222;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+.movie-card .card-meta {
+    font-size: 0.78rem;
+    color: #999;
+}
+
+/* ============ VIP 标签 ============ */
+.vip-badge {
+    background: linear-gradient(135deg, #e50914, #ff6b6b);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: bold;
+}
+
+/* ============ 按钮 ============ */
+.btn-primary {
+    background: #e50914;
+    border-color: #e50914;
+    color: #fff;
+}
+.btn-primary:hover {
+    background: #c4070f;
+    border-color: #c4070f;
+    color: #fff;
+}
+.btn-outline-primary {
+    color: #e50914;
+    border-color: #e50914;
+}
+.btn-outline-primary:hover {
+    background: #e50914;
+    color: #fff;
+}
+
+/* ============ 分页 ============ */
+.pagination .page-link {
+    color: #555;
+    border-color: #e0e0e0;
+}
+.pagination .page-item.active .page-link {
+    background: #e50914;
+    border-color: #e50914;
+    color: #fff;
+}
+.pagination .page-link:hover {
+    background: #f8f8f8;
+    color: #e50914;
+}
+
+/* ============ 表格 ============ */
+.table-custom {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.table-custom thead th {
+    background: #fafafa;
+    border-bottom: 2px solid #e50914;
+    color: #333;
+    font-weight: 600;
+}
+.table-custom td {
+    vertical-align: middle;
+}
+
+/* ============ 表单 ============ */
+.form-control:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 0 0.2rem rgba(229,9,20,0.15);
+}
+
+/* ============ 管理后台 ============ */
+.admin-sidebar {
+    background: #1a1a2e;
+    min-height: 100vh;
+    width: 220px;
+    padding-top: 1rem;
+}
+.admin-sidebar a {
+    color: #aab;
+    display: block;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+    background: #16213e;
+    color: #fff;
+    border-left: 3px solid #e50914;
+}
+.admin-content {
+    padding: 2rem;
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* ============ 统计卡片 ============ */
+.stat-card {
+    border-radius: 10px;
+    padding: 1.2rem;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.stat-card h6 { opacity: 0.9; font-size: 0.9rem; }
+.stat-card h2 { font-weight: bold; margin-top: 0.5rem; }
+
+/* ============ 筛选标签 ============ */
+.filter-btn {
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    margin: 0 4px 8px 0;
+    transition: all 0.2s;
+}
+.filter-btn.active {
+    background: #e50914;
+    color: #fff;
+    border-color: #e50914;
+}
+
+/* ============ 搜索栏 ============ */
+.search-bar {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ============ 底部 ============ */
+.site-footer {
+    background: #222;
+    color: #aaa;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+}
+.site-footer a { color: #ddd; }
+.site-footer a:hover { color: #e50914; }

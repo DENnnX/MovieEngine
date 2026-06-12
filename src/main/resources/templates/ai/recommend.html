@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('AI电影推荐')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h3 class="section-title"><i class="bi bi-robot"></i> AI 电影推荐</h3>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div id="chatBox" style="height:400px;overflow-y:auto;padding:1rem;background:#f9f9f9;border-radius:8px;" class="mb-3"></div>
+            <div class="input-group">
+                <input type="text" id="userInput" class="form-control" placeholder="告诉我你喜欢什么类型的电影...">
+                <button class="btn btn-primary" onclick="sendRecommend()"><i class="bi bi-send"></i> 推荐</button>
+            </div>
+            <div class="input-group mt-2">
+                <input type="text" id="questionInput" class="form-control" placeholder="问一个电影相关的问题...">
+                <button class="btn btn-outline-secondary" onclick="sendAsk()"><i class="bi bi-chat-dots"></i> 提问</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer text-center">
+    <div class="container"><p>MovieEngine</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function appendMsg(role, text) {
+    const box = document.getElementById('chatBox');
+    const color = role === '你' ? '#e50914' : '#28a745';
+    const bg = role === '你' ? '#fff' : '#f0f8f0';
+    box.innerHTML += '<div style="background:'+bg+';padding:10px 14px;border-radius:8px;margin-bottom:8px;"><b style="color:'+color+'">' + role + '：</b>' + text + '</div>';
+    box.scrollTop = box.scrollHeight;
+}
+function sendRecommend() {
+    const input = document.getElementById('userInput');
+    if (!input.value.trim()) return;
+    appendMsg('你', input.value);
+    fetch('/api/ai/recommend', {
+        method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'preference=' + encodeURIComponent(input.value)
+    }).then(r => r.text()).then(t => { appendMsg('AI', t); input.value = ''; });
+}
+function sendAsk() {
+    const input = document.getElementById('questionInput');
+    if (!input.value.trim()) return;
+    appendMsg('你', input.value);
+    fetch('/api/ai/ask', {
+        method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'question=' + encodeURIComponent(input.value)
+    }).then(r => r.text()).then(t => { appendMsg('AI', t); input.value = ''; });
+}
+</script>
+</body>
+</html>

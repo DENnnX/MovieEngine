@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head(${celebrity.name})}"></head>
+<body>
+<nav th:replace="~{fragments/header :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm p-4">
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <i class="bi bi-person-circle" style="font-size:6rem;color:#ccc;"></i>
+                <h4 class="mt-2" th:text="${celebrity.name}">姓名</h4>
+                <p class="text-muted" th:text="${celebrity.description} ?: '暂无简介'">简介</p>
+            </div>
+            <div class="col-md-9">
+                <h5 class="section-title">相关电影</h5>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4 col-lg-3" th:each="m : ${movies}">
+                        <a th:href="@{/movie/detail/{id}(id=${m.id})}" class="text-decoration-none">
+                            <div class="movie-card">
+                                <div class="poster-wrap">
+                                    <img th:src="${m.coverUrl}" th:alt="${m.title}"
+                                         onerror="this.src='https://via.placeholder.com/300x420/f0f0f0/999?text=No+Cover'">
+                                    <span class="score-tag" th:text="'★ ' + ${m.score}">9.0</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-title" th:text="${m.title}">电影名</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer text-center">
+    <div class="container"><p>MovieEngine</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

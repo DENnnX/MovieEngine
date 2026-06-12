@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head(${movie.title})}"></head>
+<body>
+<nav th:replace="~{fragments/header :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <img th:src="${movie.coverUrl}" class="img-fluid rounded shadow"
+                         style="max-height:360px;"
+                         onerror="this.src='https://via.placeholder.com/300x420/f0f0f0/999?text=No+Cover'">
+                </div>
+                <div class="col-md-9">
+                    <h2>
+                        <span th:text="${movie.title}">电影名</span>
+                        <span th:if="${movie.isVip == 1}" class="vip-badge ms-2">VIP</span>
+                    </h2>
+                    <p class="text-muted mt-2" th:text="${movie.description}">简介</p>
+                    <table class="table mt-3" style="max-width:500px;">
+                        <tr><th style="width:80px;color:#888;">导演</th><td th:text="${movie.director ?: '-'}">-</td></tr>
+                        <tr><th style="color:#888;">地区</th><td th:text="${movie.region ?: '-'}">-</td></tr>
+                        <tr><th style="color:#888;">评分</th><td><span style="color:#e50914;font-weight:bold;" th:text="'★ ' + ${movie.score}">9.0</span></td></tr>
+                        <tr><th style="color:#888;">播放量</th><td th:text="${movie.playCount}">0</td></tr>
+                        <tr><th style="color:#888;">时长</th><td th:text="${movie.duration} ?: '-'" + ' 分钟'>-</td></tr>
+                    </table>
+                    <a th:href="@{/play/{id}(id=${movie.id})}" class="btn btn-primary btn-lg mt-2">
+                        <i class="bi bi-play-circle"></i> 立即观看
+                    </a>
+                    <a th:href="@{/movie/list}" class="btn btn-outline-secondary btn-lg mt-2 ms-2">返回列表</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer text-center">
+    <div class="container"><p>MovieEngine</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

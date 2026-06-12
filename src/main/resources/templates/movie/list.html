@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('影片库')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h3 class="section-title"><i class="bi bi-collection-play"></i> 影片库</h3>
+
+    <!-- 排序方式 -->
+    <div class="mb-3">
+        <span class="text-muted me-2">排序：</span>
+        <a th:href="@{/movie/list(genreId=${genreId}, region=${region}, sort='hot')}"
+           class="btn filter-btn" th:classappend="${sort == 'hot' or sort == null} ? 'btn-primary active' : 'btn-outline-secondary'">
+            <i class="bi bi-fire"></i> 热播排行
+        </a>
+        <a th:href="@{/movie/list(genreId=${genreId}, region=${region}, sort='score')}"
+           class="btn filter-btn" th:classappend="${sort == 'score'} ? 'btn-primary active' : 'btn-outline-secondary'">
+            <i class="bi bi-star"></i> 好评排行
+        </a>
+    </div>
+
+    <!-- 类型筛选 -->
+    <div class="mb-3">
+        <span class="text-muted me-2">类型：</span>
+        <a th:href="@{/movie/list(region=${region}, sort=${sort})}" class="btn filter-btn"
+           th:classappend="${genreId == null} ? 'btn-primary active' : 'btn-outline-secondary'">全部</a>
+        <a th:each="g : ${genres}" th:href="@{/movie/list(genreId=${g.id}, region=${region}, sort=${sort})}"
+           class="btn filter-btn"
+           th:classappend="${genreId != null and genreId == g.id} ? 'btn-primary active' : 'btn-outline-secondary'"
+           th:text="${g.name}">类型</a>
+    </div>
+
+    <!-- 地区筛选 -->
+    <div class="mb-4">
+        <span class="text-muted me-2">地区：</span>
+        <a th:href="@{/movie/list(genreId=${genreId}, sort=${sort})}" class="btn filter-btn"
+           th:classappend="${region == null} ? 'btn-primary active' : 'btn-outline-secondary'">全部</a>
+        <a th:each="r : ${regions}" th:href="@{/movie/list(genreId=${genreId}, region=${r}, sort=${sort})}"
+           class="btn filter-btn"
+           th:classappend="${region != null and region == r} ? 'btn-primary active' : 'btn-outline-secondary'"
+           th:text="${r}">地区</a>
+    </div>
+
+    <!-- 电影列表 -->
+    <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3 col-xl-2" th:each="m : ${page.records}">
+            <a th:href="@{/movie/detail/{id}(id=${m.id})}" class="text-decoration-none">
+                <div class="movie-card">
+                    <div class="poster-wrap">
+                        <img th:src="${m.coverUrl}" th:alt="${m.title}"
+                             onerror="this.src='https://via.placeholder.com/300x420/f0f0f0/999?text=No+Cover'">
+                        <span th:if="${m.isVip == 1}" class="vip-tag">VIP</span>
+                        <span class="score-tag" th:text="'★ ' + ${m.score}">9.0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title" th:text="${m.title}">电影名</div>
+                        <div class="card-meta" th:text="${m.region ?: '未知'}">地区</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 分页 -->
+    <nav class="mt-4 mb-4" th:if="${page.pages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${page.current == 1} ? 'disabled'">
+                <a class="page-link" th:href="@{/movie/list(page=${page.current - 1}, genreId=${genreId}, region=${region}, sort=${sort})}">上一页</a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(1, page.pages)}"
+                th:classappend="${i == page.current} ? 'active'">
+                <a class="page-link" th:href="@{/movie/list(page=${i}, genreId=${genreId}, region=${region}, sort=${sort})}" th:text="${i}">1</a>
+            </li>
+            <li class="page-item" th:classappend="${page.current == page.pages} ? 'disabled'">
+                <a class="page-link" th:href="@{/movie/list(page=${page.current + 1}, genreId=${genreId}, region=${region}, sort=${sort})}">下一页</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<footer class="site-footer text-center">
+    <div class="container"><p>MovieEngine</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
