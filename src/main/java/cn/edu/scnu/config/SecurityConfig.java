@@ -31,7 +31,7 @@ public class SecurityConfig {
                     "/", "/index", "/movie/**", "/rank/**", "/celebrity/**",
                     "/register", "/login", "/play/**",
                     "/chart", "/ai/**",
-                    "/css/**", "/js/**", "/images/**", "/videos/**",
+                    "/css/**", "/js/**", "/images/**", "/videos/**", "/vendor/**",
                     "/api/chart/**", "/api/ai/**", "/api/neo4j/**"
                 ).permitAll()
                 // 需要登录

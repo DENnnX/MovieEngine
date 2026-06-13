@@ -34,16 +34,12 @@ build/
 
 ### 项目文档（不随源码提交） ###
 开发文档.md
-API文档.md
-CLAUDE.md
 要求.docx
 ~$*.docx
 
 ### 爬虫脚本（数据已导入数据库） ###
 crawler/
 
-### 视频资源（体积大，自行放置） ###
-src/main/resources/static/videos/
 
 ### 临时文件 ###
 *.tmp

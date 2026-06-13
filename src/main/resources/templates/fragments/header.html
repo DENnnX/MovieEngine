@@ -4,9 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${title}">MovieEngine</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link th:href="@{/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}" rel="stylesheet">
     <link th:href="@{/css/style.css}" rel="stylesheet">
+    <script>
+        // 搜索按钮：跳转到搜索结果页
+        function navSearch() {
+            var keyword = document.getElementById('navSearchInput').value.trim();
+            if (!keyword) return;
+            var mode = document.getElementById('navSearchMode').value;
+            window.location.href = '/movie/search?keyword=' + encodeURIComponent(keyword) + '&mode=' + mode;
+        }
+
+        // DOM 加载完后绑定输入事件
+        document.addEventListener('DOMContentLoaded', function() {
+            var searchInput = document.getElementById('navSearchInput');
+            if (!searchInput) return;
+
+            var navSearchTimer = null;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(navSearchTimer);
+                var keyword = this.value.trim();
+                var box = document.getElementById('navSearchResults');
+                if (!keyword) { box.classList.remove('show'); return; }
+
+                navSearchTimer = setTimeout(function() {
+                    var mode = document.getElementById('navSearchMode').value;
+                    box.innerHTML = '<div style="padding:8px 12px;color:#999;font-size:0.85rem;">搜索中...</div>';
+                    box.classList.add('show');
+
+                    fetch('/movie/search/json?keyword=' + encodeURIComponent(keyword) + '&mode=' + mode)
+                        .then(function(r) { return r.json(); })
+                        .then(function(movies) {
+                            if (!movies.length) {
+                                box.innerHTML = '<div style="padding:8px 12px;color:#999;font-size:0.85rem;">未找到相关电影</div>';
+                                return;
+                            }
+                            var html = '';
+                            movies.slice(0, 8).forEach(function(m) {
+                                var vip = m.isVip == 1 ? '<span class="vip-badge" style="font-size:0.6rem;padding:1px 4px;">VIP</span> ' : '';
+                                html += '<a href="/movie/detail/' + m.id + '">'
+                                     + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + vip + m.title + '</span>'
+                                     + '<span style="color:#e50914;font-weight:600;white-space:nowrap;margin-left:8px;">★' + m.score + '</span>'
+                                     + '</a>';
+                            });
+                            if (movies.length > 8) {
+                                html += '<a href="/movie/search?keyword=' + encodeURIComponent(keyword) + '&mode=' + mode
+                                     + '" style="justify-content:center;color:#e50914;">查看全部 ' + movies.length + ' 部 →</a>';
+                            }
+                            box.innerHTML = html;
+                        })
+                        .catch(function() {
+                            box.innerHTML = '<div style="padding:8px 12px;color:#e50914;font-size:0.85rem;">搜索失败</div>';
+                        });
+                }, 300);
+            });
+
+            // 点击页面其他地方关闭搜索下拉
+            document.addEventListener('click', function(e) {
+                var wrap = document.querySelector('.nav-search-wrap');
+                if (wrap && !wrap.contains(e.target)) {
+                    document.getElementById('navSearchResults').classList.remove('show');
+                }
+            });
+        });
+    </script>
 </head>
 <body>
 
@@ -16,10 +78,24 @@
         <a class="nav-link" th:href="@{/}"><i class="bi bi-house"></i> 首页</a>
         <a class="nav-link" th:href="@{/movie/list}"><i class="bi bi-collection-play"></i> 影片库</a>
         <a class="nav-link" th:href="@{/rank}"><i class="bi bi-trophy"></i> 排行榜</a>
-        <a class="nav-link" th:href="@{/celebrity/search?keyword=}"><i class="bi bi-person-video2"></i> 主创</a>
         <a class="nav-link" th:href="@{/chart}"><i class="bi bi-bar-chart"></i> 图表</a>
         <a class="nav-link" th:href="@{/ai/recommend}"><i class="bi bi-robot"></i> AI推荐</a>
     </div>
+
+    <!-- 搜索框 -->
+    <div class="nav-search-wrap">
+        <div class="input-group input-group-sm" style="width:440px;">
+            <select id="navSearchMode" class="form-select" style="width:110px;flex:none;font-size:0.8rem;">
+                <option value="fuzzy">模糊搜索</option>
+                <option value="exact">精确搜索</option>
+            </select>
+            <input type="text" id="navSearchInput" class="form-control" placeholder="输入电影名或主创名..."
+                   onkeydown="if(event.key==='Enter')navSearch()">
+            <button class="btn btn-primary" onclick="navSearch()" type="button"><i class="bi bi-search"></i></button>
+        </div>
+        <div id="navSearchResults" class="nav-search-dropdown"></div>
+    </div>
+
     <div class="d-flex align-items-center">
         <div sec:authorize="isAnonymous()">
             <a class="nav-link" th:href="@{/login}"><i class="bi bi-box-arrow-in-right"></i> 登录</a>
@@ -27,8 +103,16 @@
         </div>
         <div sec:authorize="isAuthenticated()" class="d-flex align-items-center">
             <span class="nav-link" sec:authentication="name" style="color:#e50914;font-weight:600;"></span>
-            <span sec:authorize="hasRole('VIP')" class="vip-badge ms-1">VIP</span>
-            <a class="nav-link" th:href="@{/order/vip}"><i class="bi bi-gem"></i> 充值</a>
+            <!-- VIP 标识：数据库实时判断，悬停显示到期时间，点击续费 -->
+            <a th:if="${currentUser != null and currentUser.role == 1}"
+               th:href="@{/order/vip}"
+               class="vip-badge-wrap ms-1"
+               th:title="'到期：' + ${#temporals.format(currentUser.vipExpire, 'yyyy-MM-dd HH:mm')}">
+                <span class="vip-badge">VIP</span>
+            </a>
+            <!-- 普通用户显示充值链接 -->
+            <a th:if="${currentUser == null or currentUser.role != 1}"
+               class="nav-link" th:href="@{/order/vip}"><i class="bi bi-gem"></i> 充值</a>
             <form th:action="@{/logout}" method="post" style="display:inline;">
                 <button type="submit" class="btn btn-outline-secondary btn-sm ms-2">退出</button>
             </form>

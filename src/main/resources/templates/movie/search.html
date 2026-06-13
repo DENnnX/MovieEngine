@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('搜索结果')}"></head>
+<body>
+<nav th:replace="~{fragments/header :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h3 class="section-title">
+        <i class="bi bi-search"></i> 搜索结果
+        <span class="text-muted fs-6 fw-normal" th:text="'「' + ${keyword} + '」共 ' + ${movies.size()} + ' 部'"></span>
+    </h3>
+
+    <div class="row g-3" th:if="${!movies.isEmpty()}">
+        <div class="col-6 col-md-4 col-lg-3 col-xl-2" th:each="m : ${movies}">
+            <a th:href="@{/movie/detail/{id}(id=${m.id})}" class="text-decoration-none">
+                <div class="movie-card">
+                    <div class="poster-wrap">
+                        <img th:src="${m.coverUrl}" th:alt="${m.title}"
+                             onerror="this.src='https://via.placeholder.com/300x420/f0f0f0/999?text=No+Cover'">
+                        <span th:if="${m.isVip == 1}" class="vip-tag">VIP</span>
+                        <span class="score-tag" th:text="'★ ' + ${m.score}">9.0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title" th:text="${m.title}">电影名</div>
+                        <div class="card-meta" th:text="${m.region ?: '未知'}">地区</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div th:if="${movies.isEmpty()}" class="text-center p-5">
+        <i class="bi bi-search" style="font-size:3rem;color:#ccc;"></i>
+        <p class="text-muted mt-3">未找到与"<span th:text="${keyword}"></span>"相关的电影</p>
+        <a th:href="@{/movie/list}" class="btn btn-outline-primary btn-sm">浏览全部电影</a>
+    </div>
+</div>
+
+<footer class="site-footer text-center">
+    <div class="container"><p>MovieEngine</p></div>
+</footer>
+<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

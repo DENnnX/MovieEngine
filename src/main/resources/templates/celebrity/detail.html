@@ -5,31 +5,55 @@
 <nav th:replace="~{fragments/header :: navbar}"></nav>
 
 <div class="container mt-4">
-    <div class="card border-0 shadow-sm p-4">
-        <div class="row">
-            <div class="col-md-3 text-center">
-                <i class="bi bi-person-circle" style="font-size:6rem;color:#ccc;"></i>
-                <h4 class="mt-2" th:text="${celebrity.name}">姓名</h4>
-                <p class="text-muted" th:text="${celebrity.description} ?: '暂无简介'">简介</p>
-            </div>
-            <div class="col-md-9">
-                <h5 class="section-title">相关电影</h5>
-                <div class="row g-3">
-                    <div class="col-6 col-md-4 col-lg-3" th:each="m : ${movies}">
-                        <a th:href="@{/movie/detail/{id}(id=${m.id})}" class="text-decoration-none">
-                            <div class="movie-card">
-                                <div class="poster-wrap">
-                                    <img th:src="${m.coverUrl}" th:alt="${m.title}"
-                                         onerror="this.src='https://via.placeholder.com/300x420/f0f0f0/999?text=No+Cover'">
-                                    <span class="score-tag" th:text="'★ ' + ${m.score}">9.0</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-title" th:text="${m.title}">电影名</div>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+    <div class="row">
+        <!-- 左侧：主创信息 -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-person-circle" style="font-size:5rem;color:#ccc;"></i>
+                    <h4 class="mt-2" th:text="${celebrity.name}">姓名</h4>
+                    <p class="text-muted" th:text="${celebrity.description} ?: '暂无简介'">简介</p>
+                    <a th:if="${movies != null and !movies.isEmpty()}"
+                       class="btn btn-outline-primary btn-sm mt-2" href="#movieList">
+                        <i class="bi bi-film"></i> 相关电影 <span th:text="${movies.size()}">0</span> 部
+                    </a>
                 </div>
+            </div>
+        </div>
+
+        <!-- 右侧：关系图谱 -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="section-title"><i class="bi bi-diagram-3"></i> 关系图谱</h5>
+                    <div id="graphChart" style="height:420px;"></div>
+                    <p class="text-muted small mt-2">
+                        <span style="color:#e50914;">●</span> 当前主创 &nbsp;
+                        <span style="color:#69db7c;">●</span> 合作主创 &nbsp;
+                        <span style="color:#4dabf7;">●</span> 电影
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相关电影列表 -->
+    <div id="movieList" th:if="${movies != null and !movies.isEmpty()}" class="mt-4">
+        <h3 class="section-title"><i class="bi bi-film"></i> 相关电影</h3>
+        <div class="row g-3">
+            <div class="col-6 col-md-3 col-lg-2" th:each="m : ${movies}">
+                <a th:href="@{/movie/detail/{id}(id=${m.id})}" class="text-decoration-none">
+                    <div class="movie-card">
+                        <div class="poster-wrap">
+                            <img th:src="${m.coverUrl}" th:alt="${m.title}"
+                                 onerror="this.src='https://via.placeholder.com/300x420/f0f0f0/999?text=No+Cover'">
+                            <span class="score-tag" th:text="'★ ' + ${m.score}">9.0</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title" th:text="${m.title}">电影名</div>
+                        </div>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
@@ -38,6 +62,50 @@
 <footer class="site-footer text-center">
     <div class="container"><p>MovieEngine</p></div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/vendor/echarts/echarts.min.js}"></script>
+<script th:inline="javascript">
+const celebrityId = [[${celebrity.id}]];
+const COLORS = ['#e50914', '#69db7c', '#4dabf7'];
+
+fetch('/api/neo4j/celebrity/' + celebrityId + '/relations')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (!data.nodes || data.nodes.length === 0) {
+            document.getElementById('graphChart').innerHTML =
+                '<div class="text-center p-5 text-muted">暂无关系数据，请先 <button class="btn btn-sm btn-outline-primary" onclick="syncNeo4j()">同步数据</button></div>';
+            return;
+        }
+        var chart = echarts.init(document.getElementById('graphChart'));
+        chart.setOption({
+            tooltip: { formatter: function(p) { return p.data.name || ''; } },
+            legend: { data: data.categories.map(function(c){ return c.name; }), bottom: 0 },
+            color: COLORS,
+            series: [{
+                type: 'graph',
+                layout: 'force',
+                roam: true,
+                draggable: true,
+                label: { show: true, fontSize: 11 },
+                categories: data.categories,
+                data: data.nodes.map(function(n) {
+                    return { id: n.id, name: n.name, category: n.category, symbolSize: n.symbolSize };
+                }),
+                links: data.links.map(function(l) {
+                    return { source: l.source, target: l.target, value: l.value };
+                }),
+                force: { repulsion: 200, gravity: 0.1, edgeLength: [80, 160] },
+                lineStyle: { color: '#aaa', curveness: 0.1 }
+            }]
+        });
+        window.addEventListener('resize', function() { chart.resize(); });
+    });
+
+function syncNeo4j() {
+    fetch('/api/neo4j/sync', { method: 'POST' })
+        .then(function(r) { return r.json(); })
+        .then(function(d) { alert(d.message); if (d.success) location.reload(); });
+}
+</script>
 </body>
 </html>

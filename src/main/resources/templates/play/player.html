@@ -32,18 +32,6 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-// 10秒试看限制
-const video = document.getElementById('videoPlayer');
-if (video) {
-    video.addEventListener('timeupdate', function() {
-        if (video.currentTime >= 10) {
-            video.pause();
-            alert('试看结束，开通VIP可观看完整影片');
-        }
-    });
-}
-</script>
+<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
 </body>
 </html>

@@ -215,7 +215,8 @@ INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `bi
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (146,'马基德·马基迪 Majid Majidi','','',0,NULL,NULL);
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (147,'黄东赫 Dong-hyuk Hwang','','',0,NULL,NULL);
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (149,'黑泽明 Akira Kurosawa','','',0,NULL,NULL);
-INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (150,'','','',0,NULL,NULL);
+-- 删除脏数据：空名字主创 ID 150（爬虫错误生成）
+-- INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (150,'','','',0,NULL,NULL);
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (157,'丁建华 Jianhua Din','','',0,NULL,NULL);
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (159,'三船敏郎 Toshirô Mifune','','',0,NULL,NULL);
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (161,'严志媛 Ji-won Uhm ','','',0,NULL,NULL);
@@ -286,7 +287,34 @@ INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `bi
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (468,'马修·麦康纳 Matthew Mc','','',0,NULL,NULL);
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (474,'马龙·白兰度 M','','',0,NULL,NULL);
 INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (478,'默罕默德·阿米尔·纳吉 Mohamma','','',0,NULL,NULL);
-INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (479,'未知导演','','',0,NULL,NULL);
+-- INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (479,'未知导演','','',0,NULL,NULL);
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (480,'拜伦·霍华德','Byron Howard','',1,NULL,'美国动画导演，代表作《疯狂动物城》《魔发奇缘》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (481,'刘伟强','Andrew Lau','',1,NULL,'中国香港导演、摄影师，代表作《无间道》系列');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (482,'麦兆辉','Alan Mak','',1,NULL,'中国香港导演、编剧，代表作《无间道》系列');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (483,'奥利维·纳卡什','Olivier Nakache','',1,NULL,'法国导演、编剧，代表作《触不可及》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (484,'维克多·弗莱明','Victor Fleming','',1,NULL,'美国导演，代表作《乱世佳人》《绿野仙踪》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (485,'弗洛里安·亨克尔·冯·多纳斯马尔克','Florian Henckel von Donnersmarck','',1,NULL,'德国导演、编剧，代表作《窃听风暴》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (486,'王树忱','Wang Shuchen','',1,NULL,'中国动画导演，代表作《天书奇谭》《哪吒闹海》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (487,'严定宪','Yan Dingxian','',1,NULL,'中国动画导演，代表作《哪吒闹海》《大闹天宫》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (488,'黄建新','Huang Jianxin','',1,NULL,'中国导演，代表作《背靠背，脸对脸》《黑炮事件》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (489,'金妮弗·古德温','Ginnifer Goodwin','',2,NULL,'美国演员，配音《疯狂动物城》朱迪');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (490,'杰森·贝特曼','Jason Bateman','',1,NULL,'美国演员，配音《疯狂动物城》尼克');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (491,'刘德华','Andy Lau','',1,NULL,'中国香港演员、歌手，代表作《无间道》《天下无贼》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (492,'梁朝伟','Tony Leung','',1,NULL,'中国香港演员，代表作《无间道》《花样年华》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (493,'黄秋生','Anthony Wong','',1,NULL,'中国香港演员，代表作《无间道》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (494,'弗朗索瓦·克鲁塞','François Cluzet','',1,NULL,'法国演员，代表作《触不可及》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (495,'奥玛·希','Omar Sy','',1,NULL,'法国演员，代表作《触不可及》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (496,'费雯·丽','Vivien Leigh','',2,NULL,'英国演员，代表作《乱世佳人》《欲望号街车》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (497,'克拉克·盖博','Clark Gable','',1,NULL,'美国演员，代表作《乱世佳人》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (498,'乌尔里希·穆埃','Ulrich Mühe','',1,NULL,'德国演员，代表作《窃听风暴》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (499,'牛振华','Niu Zhenhua','',1,NULL,'中国演员，代表作《背靠背，脸对脸》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (500,'汤姆·汉克斯','Tom Hanks','',1,NULL,'美国演员，代表作《阿甘正传》《费城故事》《拯救大兵瑞恩》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (501,'罗宾·怀特','Robin Wright','',2,NULL,'美国演员，代表作《阿甘正传》《纸牌屋》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (502,'丹尼尔·雷德克里夫','Daniel Radcliffe','',1,NULL,'英国演员，代表作《哈利·波特》系列');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (503,'周星驰','Stephen Chow','',1,NULL,'中国香港演员、导演，代表作《大话西游》《功夫》《喜剧之王》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (504,'朱茵','Athena Chu','',2,NULL,'中国香港演员，代表作《大话西游》紫霞仙子');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (505,'林青霞','Brigitte Lin','',2,NULL,'中国台湾演员，代表作《笑傲江湖》《东邪西毒》');
+INSERT INTO `t_celebrity` (`id`, `name`, `english_name`, `avatar`, `gender`, `birthday`, `description`) VALUES (506,'张国荣','Leslie Cheung','',1,NULL,'中国香港演员、歌手，代表作《霸王别姬》《阿飞正传》《春光乍泄》');
 /*!40000 ALTER TABLE `t_celebrity` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -500,12 +528,12 @@ INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, 
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (174,49,100,2,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (187,50,83,2,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (221,1,410,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (222,1,150,1,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (222,1,150,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (223,2,272,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (224,2,270,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (225,3,401,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (226,4,344,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (227,4,150,1,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (227,4,150,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (228,5,326,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (229,5,196,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (230,6,379,1,'');
@@ -518,7 +546,7 @@ INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, 
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (237,11,428,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (238,12,362,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (239,13,411,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (240,13,150,1,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (240,13,150,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (241,14,439,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (244,15,294,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (245,15,387,1,'');
@@ -529,7 +557,7 @@ INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, 
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (250,18,361,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (254,19,241,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (255,19,434,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (256,19,150,1,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (256,19,150,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (257,21,474,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (258,22,251,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (259,22,456,1,'');
@@ -542,12 +570,12 @@ INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, 
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (284,26,173,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (285,26,466,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (286,27,449,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (287,27,150,1,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (287,27,150,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (288,28,415,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (289,28,161,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (293,29,31,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (294,29,464,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (295,29,150,1,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (295,29,150,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (300,30,389,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (313,31,430,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (314,31,250,1,'');
@@ -577,9 +605,38 @@ INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, 
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (554,48,31,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (555,48,433,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (558,49,175,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (559,49,150,1,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (559,49,150,1,'');
 INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (586,50,327,1,'');
-INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (643,51,479,2,'');
+-- INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (643,51,479,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (644,14,480,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (645,17,481,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (646,17,482,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (647,20,483,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (648,25,484,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (649,35,485,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (650,40,486,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (651,42,487,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (652,45,488,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (653,14,489,1,'朱迪·霍普斯');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (654,14,490,1,'尼克·王尔德');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (655,17,491,1,'刘建明');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (656,17,492,1,'陈永仁');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (657,17,493,1,'黄志诚');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (658,20,494,1,'菲利普');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (659,20,495,1,'德瑞斯');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (660,25,496,1,'斯嘉丽');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (661,25,497,1,'瑞德');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (662,35,498,1,'维斯勒');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (663,45,499,1,'王双立');
+-- 补全原本关联到空名字 ID 150 的电影
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (664,4,500,1,'阿甘');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (665,4,501,1,'珍妮');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (666,13,502,1,'哈利·波特');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (667,19,503,1,'至尊宝');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (668,19,504,1,'紫霞仙子');
+-- 给阿嬷的情书
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (669,51,505,2,'');
+INSERT INTO `t_movie_celebrity` (`id`, `movie_id`, `celebrity_id`, `role_type`, `role_name`) VALUES (670,51,506,1,'');
 /*!40000 ALTER TABLE `t_movie_celebrity` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -592,4 +649,37 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-06-12 23:51:30
+-- ============ 补全缺失的导演文本字段 ============
+UPDATE `t_movie` SET `director` = '拜伦·霍华德、里奇·摩尔' WHERE `id` = 14;
+UPDATE `t_movie` SET `director` = '刘伟强、麦兆辉' WHERE `id` = 17;
+UPDATE `t_movie` SET `director` = '奥利维·纳卡什、艾力克·托兰达' WHERE `id` = 20;
+UPDATE `t_movie` SET `director` = '维克多·弗莱明' WHERE `id` = 25;
+UPDATE `t_movie` SET `director` = '弗洛里安·亨克尔·冯·多纳斯马尔克' WHERE `id` = 35;
+UPDATE `t_movie` SET `director` = '王树忱、钱运达' WHERE `id` = 40;
+UPDATE `t_movie` SET `director` = '严定宪、徐景达' WHERE `id` = 42;
+UPDATE `t_movie` SET `director` = '黄建新、杨亚洲' WHERE `id` = 45;
+UPDATE `t_movie` SET `director` = '林青霞' WHERE `id` = 51;
+UPDATE `t_movie` SET `is_vip` = 1 WHERE `id` = 51;
+
+-- ============ 补全视频路径 ============
+UPDATE `t_movie` SET `video_url` = CONCAT('/videos/', id, '.mp4');
+
+-- ============ 清洗主创名字：去掉英文，只保留中文 ============
+-- 找到第一个 ASCII 字母的位置，从此处切分
+UPDATE `t_celebrity` SET
+  `name` = TRIM(SUBSTRING(`name`, 1,
+    REGEXP_INSTR(`name`, '[a-zA-Z]') - 1
+  )),
+  `english_name` = TRIM(SUBSTRING(`name`,
+    REGEXP_INSTR(`name`, '[a-zA-Z]')
+  ))
+WHERE `name` REGEXP '[a-zA-Z]' AND `name` REGEXP '^[^a-zA-Z]';
+
+-- 修复被截断的单字名字（爬虫提取错误）
+UPDATE `t_celebrity` SET `name` = '何伟', `english_name` = 'He Wei' WHERE `id` = 187;
+UPDATE `t_celebrity` SET `name` = '艾丽·范塔', `english_name` = 'Elissa Knight' WHERE `id` = 387;
+UPDATE `t_celebrity` SET `name` = '西恩·奥斯汀', `english_name` = 'Sean Astin' WHERE `id` = 416;
+UPDATE `t_celebrity` SET `name` = '费雯·丽', `english_name` = 'Vivien Leigh' WHERE `id` = 419;
+UPDATE `t_celebrity` SET `name` = '陈冲', `english_name` = 'Joan Chen' WHERE `id` = 456;
+UPDATE `t_celebrity` SET `name` = '马丁·鲍尔萨姆', `english_name` = 'Martin Balsam' WHERE `id` = 466;
+

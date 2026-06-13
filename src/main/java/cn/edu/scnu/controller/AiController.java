@@ -1,52 +1,61 @@
 package cn.edu.scnu.controller;
 
-import cn.edu.scnu.entity.Movie;
-import cn.edu.scnu.service.MovieService;
+import cn.edu.scnu.service.AiRecommendService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.stream.Collectors;
+import reactor.core.publisher.Flux;
 
 @Controller
 @RequestMapping("/api/ai")
 @RequiredArgsConstructor
 public class AiController {
 
-    private final MovieService movieService;
+    private final AiRecommendService aiRecommendService;
 
-    @Autowired(required = false)
-    private ChatClient.Builder chatClientBuilder;
-
+    /**
+     * AI 电影推荐（同步，返回纯文本）
+     */
     @PostMapping("/recommend")
     @ResponseBody
     public String recommend(@RequestParam String preference) {
-        if (chatClientBuilder == null) {
-            return "AI 功能暂未配置，请在 application.yml 中设置 spring.ai.openai 相关参数";
-        }
-        List<String> movieNames = movieService.list().stream()
-                .map(Movie::getTitle)
-                .collect(Collectors.toList());
-
-        String prompt = """
-                你是一个电影推荐助手。以下是我们的电影库：%s
-                用户偏好：%s
-                请从电影库中推荐3部最合适的电影，并说明推荐理由。用中文回答。
-                """.formatted(String.join("、", movieNames), preference);
-
-        return chatClientBuilder.build().prompt(prompt).call().content();
+        return aiRecommendService.recommend(preference);
     }
 
+    /**
+     * AI 电影问答（同步，返回纯文本）
+     */
     @PostMapping("/ask")
     @ResponseBody
     public String ask(@RequestParam String question) {
-        if (chatClientBuilder == null) {
-            return "AI 功能暂未配置，请在 application.yml 中设置 spring.ai.openai 相关参数";
-        }
-        String prompt = "你是一个电影知识助手。请用中文回答以下电影相关问题：\n" + question;
-        return chatClientBuilder.build().prompt(prompt).call().content();
+        return aiRecommendService.ask(question);
+    }
+
+    /**
+     * AI 统一聊天（SSE 流式输出，自动判断推荐/问答意图）
+     */
+    @PostMapping(value = "/stream/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @ResponseBody
+    public Flux<String> streamChat(@RequestParam String message) {
+        return aiRecommendService.streamChat(message);
+    }
+
+    /**
+     * AI 电影推荐（SSE 流式输出，打字机效果）
+     */
+    @PostMapping(value = "/stream/recommend", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @ResponseBody
+    public Flux<String> streamRecommend(@RequestParam String preference) {
+        return aiRecommendService.streamRecommend(preference);
+    }
+
+    /**
+     * AI 电影问答（SSE 流式输出，打字机效果）
+     */
+    @PostMapping(value = "/stream/ask", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @ResponseBody
+    public Flux<String> streamAsk(@RequestParam String question) {
+        return aiRecommendService.streamAsk(question);
     }
 }

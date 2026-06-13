@@ -43,12 +43,23 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
 <script>
 function createOrder(days) {
-    fetch('/order/create?vipDays=' + days, { method: 'POST' })
-        .then(res => res.json())
-        .then(order => { window.location.href = '/order/mock-pay/' + order.orderNo; });
+    // 创建一个隐藏 form 提交到 /order/create
+    // 后端返回 HTML（支付宝表单自动跳转，或 Mock 脚本跳转）
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '/order/create';
+
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'vipDays';
+    input.value = days;
+    form.appendChild(input);
+
+    document.body.appendChild(form);
+    form.submit();
 }
 </script>
 </body>

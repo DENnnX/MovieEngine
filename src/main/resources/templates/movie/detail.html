@@ -20,7 +20,31 @@
                     </h2>
                     <p class="text-muted mt-2" th:text="${movie.description}">简介</p>
                     <table class="table mt-3" style="max-width:500px;">
-                        <tr><th style="width:80px;color:#888;">导演</th><td th:text="${movie.director ?: '-'}">-</td></tr>
+                        <tr>
+                            <th style="width:80px;color:#888;">导演</th>
+                            <td>
+                                <span th:if="${directors != null and !directors.isEmpty()}">
+                                    <a th:each="d, stat : ${directors}"
+                                       th:href="@{/celebrity/{id}(id=${d.id})}"
+                                       class="celebrity-link"
+                                       th:text="${d.name} + (${stat.last} ? '' : '、')">导演名</a>
+                                </span>
+                                <span th:if="${directors == null or directors.isEmpty()}"
+                                      th:text="${movie.director ?: '-'}">-</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="color:#888;">主演</th>
+                            <td>
+                                <span th:if="${actors != null and !actors.isEmpty()}">
+                                    <a th:each="a, stat : ${actors}"
+                                       th:href="@{/celebrity/{id}(id=${a.id})}"
+                                       class="celebrity-link"
+                                       th:text="${a.name} + (${stat.last} ? '' : '、')">演员名</a>
+                                </span>
+                                <span th:if="${actors == null or actors.isEmpty()}" class="text-muted">暂无数据</span>
+                            </td>
+                        </tr>
                         <tr><th style="color:#888;">地区</th><td th:text="${movie.region ?: '-'}">-</td></tr>
                         <tr><th style="color:#888;">评分</th><td><span style="color:#e50914;font-weight:bold;" th:text="'★ ' + ${movie.score}">9.0</span></td></tr>
                         <tr><th style="color:#888;">播放量</th><td th:text="${movie.playCount}">0</td></tr>
@@ -39,6 +63,6 @@
 <footer class="site-footer text-center">
     <div class="container"><p>MovieEngine</p></div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
 </body>
 </html>

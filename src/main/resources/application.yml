@@ -5,22 +5,22 @@ spring:
   application:
     name: MovieEngine
 
-  # 排除 Spring AI 自动配置（未配置 URL/密钥时需要）
+  # 排除不需要的自动配置（没用到的 OpenAI 子模块）
   autoconfigure:
     exclude:
-      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
       - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
       - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
       - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
       - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
       - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
       - org.springframework.ai.model.chat.client.autoconfigure.ChatClientAutoConfiguration
 
   # MySQL
   datasource:
     url: jdbc:mysql://localhost:3306/movie_engine?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
     username: root
-    password: 123456
+    password: ${DB_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   # Redis
@@ -43,14 +43,14 @@ spring:
       max-file-size: 500MB
       max-request-size: 500MB
 
-  # Neo4j（后期扩展，暂时注释）
-  # neo4j:
-  #   uri: bolt://localhost:7687
-  #   authentication:
-  #     username: neo4j
-  #     password: 你的密码
+  # Neo4j（主创关系图谱）
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: ${NEO4J_PASSWORD:12345678}
 
-  # Spring AI（大模型接入，URL 和密钥待配置）
+  # Spring AI（大模型接入，需设置 AI_API_KEY / AI_BASE_URL / AI_MODEL 环境变量）
   ai:
     openai:
       api-key: ${AI_API_KEY:}
@@ -58,7 +58,6 @@ spring:
       chat:
         options:
           model: ${AI_MODEL:}
-
 # MyBatis-Plus
 mybatis-plus:
   configuration:
@@ -68,11 +67,11 @@ mybatis-plus:
     db-config:
       id-type: auto
 
-# 支付宝沙箱（后期替换真实配置）
+# 支付宝沙箱配置（在 open.alipay.com → 控制台 → 沙箱 中获取）
 alipay:
-  app-id: ""
+  app-id: ${ALIPAY_APP_ID:}
   gateway: "https://openapi-sandbox.dl.alipaydev.com/gateway.do"
-  private-key: ""
-  alipay-public-key: ""
+  private-key: ${ALIPAY_PRIVATE_KEY:}
+  alipay-public-key: ${ALIPAY_PUBLIC_KEY:}
   return-url: "http://localhost:8080/order/return"
   notify-url: "http://localhost:8080/order/notify"
